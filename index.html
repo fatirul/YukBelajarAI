@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YukBelajarAI – Asisten Belajar Akuntansi & Keuangan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="app-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="logo-icon">📚</div>
+        <div>
+          <h1>YukBelajarAI</h1>
+          <p>Asisten Belajar FEB</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <p class="nav-label">Topik Belajar</p>
+        <button class="nav-item active" onclick="setTopic('akuntansi')">📒 Akuntansi Dasar</button>
+        <button class="nav-item" onclick="setTopic('laporan')">📊 Laporan Keuangan</button>
+        <button class="nav-item" onclick="setTopic('audit')">🔍 Audit</button>
+        <button class="nav-item" onclick="setTopic('pajak')">🧾 Perpajakan</button>
+        <button class="nav-item" onclick="setTopic('manajemen')">💼 Manajemen Keuangan</button>
+        <button class="nav-item" onclick="setTopic('syariah')">🌙 Akuntansi Syariah</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar">MHS</div>
+          <div>
+            <p class="user-name">Mahasiswa FEB</p>
+            <p class="user-sub">UMPP Pekalongan</p>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CHAT -->
+    <main class="chat-container">
+
+      <!-- Header -->
+      <header class="chat-header">
+        <div class="header-left">
+          <div class="bot-avatar">🤖</div>
+          <div>
+            <h2 id="chat-title">Akuntansi Dasar</h2>
+            <span class="status-dot"></span>
+            <span class="status-text">AI Aktif</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="btn-clear" onclick="clearChat()" title="Hapus percakapan">🗑 Hapus Chat</button>
+        </div>
+      </header>
+
+      <!-- Quick Tags -->
+      <div class="quick-tags" id="quick-tags">
+        <button onclick="quickAsk('Apa itu persamaan dasar akuntansi?')">Persamaan dasar</button>
+        <button onclick="quickAsk('Jelaskan siklus akuntansi')">Siklus akuntansi</button>
+        <button onclick="quickAsk('Contoh soal jurnal umum')">Soal jurnal</button>
+        <button onclick="quickAsk('Perbedaan FIFO dan LIFO')">FIFO vs LIFO</button>
+        <button onclick="quickAsk('Apa itu laporan neraca?')">Laporan neraca</button>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages" id="messages">
+        <div class="msg bot">
+          <div class="msg-avatar">🤖</div>
+          <div class="msg-bubble">
+            <p>Halo! Saya <strong>YukBelajarAI</strong> 👋</p>
+            <p>Saya siap membantu kamu belajar <strong>akuntansi dan keuangan</strong> dengan cara yang mudah dipahami. Silakan tanya materi kuliah, minta contoh soal, atau diskusi konsep apa pun!</p>
+            <p class="msg-hint">💡 Gunakan tombol topik di samping atau ketik pertanyaanmu langsung.</p>
+          </div>
+          <span class="msg-time" id="init-time"></span>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <div class="input-area">
+        <div class="input-row">
+          <textarea
+            id="user-input"
+            placeholder="Tanya tentang akuntansi, laporan keuangan, audit, pajak..."
+            rows="1"
+            onkeydown="handleKey(event)"
+            oninput="autoResize(this)"
+          ></textarea>
+          <button class="send-btn" onclick="sendMessage()" title="Kirim">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">Tekan Enter untuk kirim • Shift+Enter untuk baris baru</p>
+      </div>
+
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
